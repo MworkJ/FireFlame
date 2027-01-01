@@ -1,10 +1,12 @@
 // Facts shown on the Contact, Shipping, Refunds, Terms and Privacy pages. Change them here.
-// The live build stops while anything here is empty, so unfinished pages can't go online.
 export const business = {
-  owner: '', // legal name: your own name, or the registered business name
-  address: '', // full postal address with PIN code. Customers and the payment gateway both see it
+  // Leave these empty until the business is registered. Each one shows on the pages once it is filled in.
+  // Fill them in before taking payments: Indian law and the payment gateway ask for them.
+  owner: '', // registered business name, or the owner's legal name
+  address: '', // full postal address with PIN code
   phone: '', // with country code, for example '+91 98765 43210'
-  complaints: '', // the person who answers complaints. This can be the owner
+  complaints: '', // the person who answers complaints (grievance officer)
+
   email: 'support@fireflame.games',
 
   deliverTo: 'anywhere in India',
@@ -15,5 +17,3 @@ export const business = {
   court: 'Surat, Gujarat',
   updated: '1 January 2027',
 }
-
-export const missing = Object.entries(business).filter(([, v]) => v === '').map(([k]) => k)

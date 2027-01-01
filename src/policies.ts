@@ -1,15 +1,12 @@
 import { business } from './business'
 import { site } from './site'
 
-// Empty facts show as a marked gap. Only a preview can be built with gaps in it.
-const gap: Record<string, string> = { owner: 'owner’s name', address: 'postal address', phone: 'phone number', complaints: 'name' }
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
-const b = Object.fromEntries(
-  Object.entries(business).map(([k, v]) => [k, v === '' ? `<mark>[${gap[k] ?? k}]</mark>` : escape(String(v))]),
-) as Record<keyof typeof business, string>
+const b = Object.fromEntries(Object.entries(business).map(([k, v]) => [k, escape(String(v))])) as Record<keyof typeof business, string>
 
 const email = `<a href="mailto:${b.email}">${b.email}</a>`
-const phone = business.phone ? `<a href="tel:${business.phone.replace(/[^+\d]/g, '')}">${b.phone}</a>` : b.phone
+const phone = b.phone && `<a href="tel:${business.phone.replace(/[^+\d]/g, '')}">${b.phone}</a>`
+const row = (name: string, value: string) => (value ? `<dt>${name}</dt><dd>${value}</dd>` : '')
 
 export const policies = {
   contact: {
@@ -19,13 +16,13 @@ export const policies = {
       <p>Write to us about an order, a game or anything else. If it’s about an order, include your order number.</p>
       <dl>
         <dt>Email</dt><dd>${email}</dd>
-        <dt>Phone</dt><dd>${phone}</dd>
-        <dt>Address</dt><dd>${b.address}</dd>
-        <dt>Business</dt><dd>Fireflame, run by ${b.owner}</dd>
+        ${row('Phone', phone)}
+        ${row('Address', b.address)}
+        ${row('Business', b.owner && `Fireflame, run by ${b.owner}`)}
         <dt>Website</dt><dd><a href="/">fireflame.games</a></dd>
       </dl>
       <h2>Complaints</h2>
-      <p>${b.complaints} is our grievance officer. Write to ${email} or call ${phone}. We’ll confirm that we have your complaint within 48 hours and settle it within one month.</p>`,
+      <p>${b.complaints && `${b.complaints} is our grievance officer. `}Write to ${email}${phone && ` or call ${phone}`} and tell us what went wrong. We’ll confirm that we have your complaint within 48 hours and settle it within one month.</p>`,
   },
   shipping: {
     title: 'Shipping',
@@ -59,7 +56,7 @@ export const policies = {
     title: 'Terms',
     about: 'The terms for using fireflame.games and buying from Fireflame.',
     body: `
-      <p>fireflame.games is run by ${b.owner}, trading as Fireflame, ${b.address}. By using this site or buying from us, you agree to these terms.</p>
+      <p>fireflame.games is run by ${b.owner ? `${b.owner}, trading as Fireflame` : 'Fireflame, a game studio in Surat, India'}${b.address && `, ${b.address}`}. By using this site or buying from us, you agree to these terms.</p>
       <h2>Ordering</h2>
       <p>Prices are in Indian rupees and include any tax. You see the full amount, with delivery, before you pay. Your order is accepted when we email you to confirm it. If we can’t supply it, or the price shown was plainly a mistake, we’ll tell you and refund everything you paid.</p>
       <p>If you’re under 18, ask a parent or guardian to order for you.</p>
@@ -80,7 +77,7 @@ export const policies = {
     title: 'Privacy',
     about: 'What Fireflame keeps about you, why, and how to have it deleted.',
     body: `
-      <p>Fireflame is run by ${b.owner}. This page says what we keep about you and why. We don’t sell your details, and this site has no ads or ad trackers.</p>
+      <p>${b.owner && `Fireflame is run by ${b.owner}. `}This page says what we keep about you and why. We don’t sell your details, and this site has no ads or ad trackers.</p>
       <h2>If you join our email list</h2>
       <p>We keep your email address to tell you about our games and the early price. You can leave at any time: use the link in any of our emails, or write to ${email}. We then delete your address from the list.</p>
       <h2>If you order</h2>
@@ -93,7 +90,7 @@ export const policies = {
       <h2>Who else handles your details</h2>
       <p>Only the companies we need to run the shop: Cloudflare (website), MongoDB (email list), our email provider, the payment company and the courier. Each gets only what its job needs. Some of them may store it outside India. We may also have to give details to the authorities if the law requires it.</p>
       <h2>Your choices</h2>
-      <p>Write to ${email} to see, correct or delete what we hold about you, or to withdraw your consent. If you’re not happy with our answer, contact our grievance officer, ${b.complaints}, at the same address. You can also complain to the Data Protection Board of India.</p>
+      <p>Write to ${email} to see, correct or delete what we hold about you, or to withdraw your consent. If you’re not happy with our answer, ${b.complaints ? `contact our grievance officer, ${b.complaints}, at the same address` : 'write to the same address and say it’s a complaint'}. You can also complain to the Data Protection Board of India.</p>
       <h2>Children</h2>
       <p>If you’re under 18, please don’t join the list or order by yourself. Ask a parent or guardian.</p>
       <h2>Changes</h2>
