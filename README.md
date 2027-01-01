@@ -73,6 +73,7 @@ the button deletes their email. Export again before each mailing, so nobody who 
 ## Before launch
 
 1. **Sign-up:** connect MongoDB, as above. Until then the form says the list isn't open and points to Instagram.
-2. **Privacy page:** write one and put its address in `privacyUrl` in `src/site.ts`. The footer link then shows.
+2. **Contact and policy pages:** fill in `src/business.ts`. The live build stops until you do. The wording is in
+   `src/policies.ts`. To look at the pages before that: `PREVIEW=1 npm run build && npx vite preview`.
 3. **Rules video:** copy the video to `public/lapet/video/how-to-play.mp4`. The video section on the Lapet! page
    stays hidden until it is there.

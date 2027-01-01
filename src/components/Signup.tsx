@@ -44,7 +44,7 @@ export default function Signup() {
               <p className="note" role="status">
                 {state === 'closed' && <>The email list isn’t open yet, so nothing was sent. For the early price, {instagram}.</>}
                 {state === 'failed' && <>That didn’t go through. Please try again, or {instagram}.</>}
-                {(state === 'ready' || state === 'sending') && 'You pay nothing now, and you can leave the list at any time.'}
+                {(state === 'ready' || state === 'sending') && <>You pay nothing now, and you can leave the list at any time. See <a href="/privacy/">Privacy</a>.</>}
               </p>
             </form>
           )}

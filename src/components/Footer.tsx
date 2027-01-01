@@ -5,9 +5,9 @@ export default function Footer() {
     <footer className="footer">
       <span>© {new Date().getFullYear()} Fireflame</span>
       <nav aria-label="Footer">
+        {site.pages.map(([slug, name]) => <a key={slug} href={`/${slug}/`}>{name}</a>)}
         <a href={site.instagram}>Instagram</a>
         <a href={site.youtube}>YouTube</a>
-        {site.privacyUrl && <a href={site.privacyUrl}>Privacy</a>}
       </nav>
     </footer>
   )

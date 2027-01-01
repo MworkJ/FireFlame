@@ -92,6 +92,17 @@ img { display: block; }
 .footer nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .footer a { display: flex; align-items: center; min-height: 44px; color: var(--white); text-decoration: none; }
 
+.policy { max-width: 44em; padding: clamp(28px, 5cqw, 72px) var(--side) clamp(56px, 7cqw, 104px); font-size: 18px; line-height: 1.6; color: var(--soft); }
+.policy h1 { font-size: clamp(40px, 6cqw, 72px); line-height: 1; letter-spacing: -.05em; color: var(--white); text-wrap: balance; }
+.policy h2 { margin-top: 1.7em; font-size: 24px; line-height: 1.25; letter-spacing: -.03em; color: var(--white); }
+.policy p { margin-top: .7em; }
+.policy .date { margin: 14px 0 34px; font-size: 16px; color: var(--grey); }
+.policy p a, .policy dd a { color: var(--white); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.policy dl { display: grid; grid-template-columns: 6.5em 1fr; gap: 14px 16px; margin: 30px 0 0; }
+.policy dt { color: var(--grey); }
+.policy dd { margin: 0; color: var(--white); white-space: pre-line; }
+.policy mark { padding: 1px 6px; border-radius: 4px; background: #ffd84d; color: var(--black); }
+
 @media (hover: hover) {
   .button:hover { background: #d5d8dc; }
   .button.outline:hover { border-color: var(--white); }
