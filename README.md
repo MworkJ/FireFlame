@@ -18,19 +18,39 @@ fill it in and run `npm run dev:full`.
 1. In MongoDB Atlas, create a free cluster, or use one you already have.
 2. **Database Access:** add a user just for this site, with a generated password made of letters and
    numbers, and the role `readWrite` on the database `fireflame` only.
-3. **Network Access:** allow `0.0.0.0/0`. Netlify's servers have no fixed address, so the username and
+3. **Network Access:** allow `0.0.0.0/0`. Cloudflare connects from changing addresses, so the username and
    password are what protect the database. Use that password nowhere else.
 4. **Connect > Drivers:** copy the connection string and put the user's name and password in it.
 
-## Put it online (Netlify)
+## Put it online (Cloudflare)
 
-The sign-up form needs a host that runs functions, so uploading only `dist/` is not enough.
+The Worker `fireflame-games` is connected to this repository: every push to `main` builds the site and puts it
+online. If it isn't connected yet, open the Worker in Cloudflare, then **Settings > Builds > Connect**, and use:
 
-1. Put this project in a GitHub repository and import it in Netlify. The settings are read from `netlify.toml`.
-2. In the site's environment variables, add `MONGODB_URI` with the connection string. Mark it as secret.
-3. Deploy again, then join the list on the live site with your own email. It should appear in Atlas under
-   `fireflame` > `subscribers`.
-4. Add the domain fireflame.games under Domain management.
+- Branch: `main`
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+
+To connect the database, add `MONGODB_URI` under the Worker's **Settings > Variables and Secrets**, as type
+**Secret**, or run `npx wrangler secret put MONGODB_URI`. Never put the connection string in this repository.
+
+To deploy from your own computer instead: `npm install`, `npx wrangler login`, `npm run deploy`.
+
+**Check it:** join the list on the live site with your own email. Within a minute it should appear in Atlas
+under `fireflame` > `subscribers`.
+
+**If it doesn't appear,** run `npx wrangler tail`, then sign up again and read the message:
+
+- `MongoDB not reached`: check the connection string and Network Access in Atlas.
+- `Exceeded CPU`: the login to MongoDB is too heavy for Cloudflare's free plan. Nothing is lost, and the
+  emails wait and are tried again every five minutes, but the Workers Paid plan is what fixes it.
+
+**Your domain:** fireflame.games and www.fireflame.games are attached to the Worker in Cloudflare.
+
+## How sign-up works
+
+`worker/index.ts` checks the email, then `worker/mailing-list.ts` saves it at Cloudflare at once and copies it
+to MongoDB a few seconds later. If MongoDB can't be reached, it keeps the email and tries again every five minutes.
 
 ## Use the list
 

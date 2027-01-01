@@ -24,54 +24,91 @@ function place(i: number, turn: number) {
   } as const
 }
 
+// How quickly the wall catches up with where it should be. Higher is tighter.
+const FOLLOW = { hand: 30, scroll: 16, settle: 6, arrive: 2.6 }
+
 export default function CardWall() {
   const wall = useRef<HTMLDivElement>(null)
-  const turn = useRef(0)
-  const speed = useRef(0)
+  const turn = useRef(0) // where the wall is now, in degrees
+  const goal = useRef(0) // where it is heading
+  const follow = useRef(FOLLOW.settle)
   const frame = useRef(0)
-  const drag = useRef<{ x: number; turn: number } | null>(null)
+  const drag = useRef<{ x: number; goal: number; trail: { x: number; t: number }[] } | null>(null)
 
   const paint = () =>
     wall.current?.querySelectorAll('img').forEach((el, i) => Object.assign(el.style, place(i, turn.current)))
 
-  const glide = (to: number, ms: number) => {
-    cancelAnimationFrame(frame.current)
-    if (calm()) { turn.current = to; paint(); return }
-    const from = turn.current
-    let start = 0
+  // One loop moves the wall, whatever pushed it. It stops by itself once the wall has arrived.
+  const run = (how: number) => {
+    follow.current = how
+    if (calm()) { turn.current = goal.current; paint(); return }
+    if (frame.current) return
+    let last = performance.now()
     const step = (now: number) => {
-      start ||= now
-      const k = Math.min(1, (now - start) / ms)
-      turn.current = from + (to - from) * (1 - (1 - k) ** 4)
+      const dt = Math.min(0.05, Math.max(0, now - last) / 1000)
+      last = now
+      turn.current += (goal.current - turn.current) * (1 - Math.exp(-dt * follow.current))
+      const there = Math.abs(goal.current - turn.current) < 0.02
+      if (there) turn.current = goal.current
       paint()
-      if (k < 1) frame.current = requestAnimationFrame(step)
+      frame.current = there ? 0 : requestAnimationFrame(step)
     }
     frame.current = requestAnimationFrame(step)
   }
 
+  // Turns a distance in pixels into degrees, so a card stays under the finger.
+  const degrees = (px: number) => (px / (parseFloat(getComputedStyle(wall.current!).fontSize) * 90)) * (180 / Math.PI)
+  const nearest = (d: number) => Math.round(d / STEP) * STEP
+
   useEffect(() => {
-    if (!calm()) { turn.current = -80; paint(); glide(0, 2200) }
-    return () => cancelAnimationFrame(frame.current)
+    const el = wall.current!
+    if (!calm()) { turn.current = -80; goal.current = 0; paint(); run(FOLLOW.arrive) }
+
+    // Two fingers sideways on a trackpad, a sideways wheel, or Shift with an ordinary wheel.
+    // Up and down still scrolls the page.
+    let rest = 0
+    const wheel = (e: WheelEvent) => {
+      if (e.ctrlKey) return // pinch to zoom
+      const x = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX
+      if (!x || (!e.shiftKey && Math.abs(x) <= Math.abs(e.deltaY))) return
+      e.preventDefault() // also stops the browser from going back a page
+      goal.current -= degrees(e.deltaMode === 1 ? x * 16 : x)
+      run(FOLLOW.scroll)
+      clearTimeout(rest)
+      rest = window.setTimeout(() => { goal.current = nearest(goal.current); run(FOLLOW.settle) }, 160)
+    }
+    el.addEventListener('wheel', wheel, { passive: false })
+    return () => {
+      el.removeEventListener('wheel', wheel)
+      clearTimeout(rest)
+      cancelAnimationFrame(frame.current)
+      frame.current = 0
+    }
   }, [])
 
   const down = (e: PointerEvent<HTMLDivElement>) => {
-    cancelAnimationFrame(frame.current)
-    drag.current = { x: e.clientX, turn: turn.current }
-    speed.current = 0
+    if (e.button) return
+    goal.current = turn.current // catch it where it is
+    drag.current = { x: e.clientX, goal: turn.current, trail: [{ x: e.clientX, t: e.timeStamp }] }
     e.currentTarget.setPointerCapture(e.pointerId)
   }
   const move = (e: PointerEvent<HTMLDivElement>) => {
-    if (!drag.current) return
-    const radius = parseFloat(getComputedStyle(e.currentTarget).fontSize) * 90
-    const next = drag.current.turn + ((e.clientX - drag.current.x) / radius) * (180 / Math.PI)
-    speed.current = next - turn.current
-    turn.current = next
-    paint()
+    const d = drag.current
+    if (!d) return
+    d.trail = [...d.trail.filter((p) => e.timeStamp - p.t < 90), { x: e.clientX, t: e.timeStamp }]
+    goal.current = d.goal + degrees(e.clientX - d.x)
+    run(FOLLOW.hand)
   }
-  const up = () => {
-    if (!drag.current) return
+  const up = (e: PointerEvent<HTMLDivElement>) => {
+    const d = drag.current
+    if (!d) return
     drag.current = null
-    glide(Math.round((turn.current + speed.current * 8) / STEP) * STEP, 900)
+    // A flick carries on in the same direction, then stops with a card in the middle.
+    const recent = d.trail.filter((p) => e.timeStamp - p.t < 90)
+    const first = recent[0], end = recent[recent.length - 1]
+    const speed = first && end.t > first.t ? (end.x - first.x) / (end.t - first.t) : 0
+    goal.current = nearest(goal.current + degrees(speed * 260))
+    run(FOLLOW.settle)
   }
 
   return (

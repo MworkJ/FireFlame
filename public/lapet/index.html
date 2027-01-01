@@ -9,14 +9,14 @@
 @font-face{font-family:'Baloo Bhai 2';font-weight:700;font-display:swap;src:url(fonts/baloo-bhai-2-latin-700-normal.woff2)}
 @font-face{font-family:'Baloo Bhai 2';font-weight:800;font-display:swap;src:url(fonts/baloo-bhai-2-latin-800-normal.woff2)}
 :root{--sky:#8ADCEB;--ink:#17153B;--pink:#D11A55;--sun:#FFC23C;--indigo:#4A45D1;--deep:#2E2A9E}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:64px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}button{-webkit-user-select:none;user-select:none}html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{color-scheme:light;margin:0;background:var(--sky);color:var(--ink);font:500 18px/1.5 'Baloo Bhai 2','Trebuchet MS',sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}h2{font-size:clamp(38px,6.4vw,76px);line-height:.98;font-weight:800;letter-spacing:-.03em;text-wrap:balance}h3{font-size:26px;line-height:1.1;font-weight:800}
 .lead{font-size:clamp(18px,2.1vw,23px);line-height:1.42;font-weight:600;max-width:34em}
 .band{position:relative;padding:clamp(64px,9vw,120px) max(5vw,18px)}.in{max-width:1180px;margin:0 auto}
 a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}svg{display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 26px 4px;border-radius:14px;background:var(--pink);color:#fff;font-size:20px;line-height:1.15;font-weight:800;text-decoration:none;transition:transform .15s}
-.btn:hover{transform:translateY(-3px)}.btn:active{transform:translateY(1px)}.btn.ink{background:var(--ink)}.btn.sun{background:var(--sun);color:var(--ink)}.btn:disabled{opacity:.4;transform:none;cursor:default}
+@media(hover:hover){.btn:hover{transform:translateY(-3px)}}.btn:active{transform:translateY(1px)}.btn.ink{background:var(--ink)}.btn.sun{background:var(--sun);color:var(--ink)}.btn:disabled{opacity:.4;transform:none;cursor:default}
 :focus-visible{outline:4px solid var(--sun);outline-offset:3px;border-radius:14px}
 .card{border-radius:6%/4.3%;overflow:hidden;box-shadow:0 .5em 1.4em rgba(23,21,59,.28)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -25,7 +25,7 @@ a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;paddi
 <style>
 #nav{position:fixed;z-index:20;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;border-radius:18px;background:var(--ink);color:#fff;font-weight:700;font-size:17px;white-space:nowrap}
 #nav a{display:flex;align-items:center;min-height:44px;padding:4px 14px 0;text-decoration:none;border-radius:12px}#nav a.name{font-size:25px;font-weight:800;letter-spacing:-.03em}#nav a:last-child{background:var(--sun);color:var(--ink);font-weight:800}
-@media(max-width:640px){#nav .mid{display:none}}
+@media(max-width:640px){#nav .mid{display:none}#nav{left:0;right:0;top:0;transform:none;border-radius:0 0 18px 18px;padding:max(6px,env(safe-area-inset-top)) 12px 6px}#nav a:last-child{margin-left:auto}}
 #top{position:relative;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;background:var(--sky)}
 #top>svg{position:absolute;inset:0;width:100%;height:100%}
 #air{touch-action:pan-y}.k{cursor:pointer}
@@ -59,7 +59,7 @@ a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;paddi
 <style>
 .step{height:190svh}.stick{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:24px 40px;padding:84px max(5vw,18px) 32px}
 .stick h2{font-size:clamp(64px,11vw,150px);line-height:.85}.stick p{margin-top:18px}
-.scene{position:relative;height:min(100%,640px);container-type:size;--c:min(27cqw,46cqh)}.scene .card{position:absolute;width:var(--c);will-change:transform}
+.scene{position:relative;height:min(100%,640px);container-type:size;--c:min(27cqw,46cqh)}@media(max-width:760px){.scene{--c:min(35cqw,42cqh)}}.scene .card{position:absolute;width:var(--c);will-change:transform}
 @media(max-width:760px){.stick{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.stick p{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.step{height:auto}.stick{position:relative}}
 .step{scroll-margin-top:-64px}.plus{position:absolute;left:4%;bottom:14%;font-size:clamp(80px,30cqw,190px);line-height:.8;font-weight:800;letter-spacing:-.04em;opacity:0}.plus small{display:block;font-size:.24em;line-height:1.3;letter-spacing:0;font-weight:700}
@@ -78,11 +78,11 @@ a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;paddi
 #play{background:var(--indigo);color:#fff}#play .lead{margin-top:14px}
 #table{margin-top:34px;background:var(--deep);border-radius:28px;padding:clamp(16px,3vw,34px);display:grid;gap:20px}
 #score{display:flex;justify-content:space-between;gap:16px;font-size:20px;font-weight:700;line-height:1.1}#score b{display:block;font-size:52px;line-height:1;font-weight:800;color:var(--sun)}#score span:last-child{text-align:right}
-#line{display:flex;align-items:center;min-height:calc(var(--w)*1.4);--w:clamp(66px,14vw,132px)}#line .card{width:var(--w);flex:none}#line .card+.card{margin-left:calc(var(--w)*-.36)}#line .card:last-child{animation:up .35s ease-out}@keyframes up{from{transform:translateY(60px) rotate(8deg);opacity:0}}
+#line{display:flex;align-items:center;min-height:calc(var(--w)*1.4);--w:clamp(66px,14vw,132px)}#line .card{width:var(--w);flex:none}#line:empty::before{content:"Your line";display:grid;place-items:center;width:var(--w);aspect-ratio:5/7;border:2px dashed #8B87E6;border-radius:8px;color:#C9C7F5;font-size:15px;line-height:1.1;font-weight:700;text-align:center}#line .card+.card{margin-left:calc(var(--w)*-.36)}#line.add .card:last-child{animation:up .35s ease-out}@keyframes up{from{transform:translateY(60px) rotate(8deg);opacity:0}}
 #line.down .card{animation:down .8s ease-in forwards}#line.down .card:nth-child(2n){animation-duration:.95s}@keyframes down{to{transform:translateY(300px) rotate(50deg);opacity:0}}
 #msg{font-size:clamp(20px,2.6vw,28px);line-height:1.2;font-weight:800;min-height:2.4em}
-#hand{display:grid;grid-template-columns:repeat(5,minmax(0,112px));gap:clamp(6px,1.4vw,14px)}#hand button{border-radius:8px;transition:transform .15s}#hand button:not(:disabled):hover{transform:translateY(-10px)}#hand button:disabled{opacity:.32;cursor:default}
-#acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#hand{display:grid;grid-template-columns:repeat(5,minmax(0,112px));gap:clamp(6px,1.4vw,14px)}#hand button{border-radius:8px;transition:transform .15s}@media(hover:hover){#hand button:not(:disabled):hover{transform:translateY(-10px)}}#hand button:disabled{opacity:.32;cursor:default}
+#acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}@media(max-width:640px){#acts .btn{flex:1 1 0;padding-inline:8px;font-size:18px;white-space:nowrap}}
 </style>
 <section id="play" class="band"><div class="in"><h2>Go on, one more kite</h2><p class="lead">Kaka, your uncle on the next terrace, is hiding 2 cards. He ignores a single kite, but from two up he’ll cut you if he can. Score 25 in 8 lines and you win.</p>
 <div id="table"><div id="score"><span><b id="me">0</b>points</span><span><b id="him">8</b>lines left</span></div><div id="line"></div><div id="msg" aria-live="polite"></div><div id="hand"></div><div id="acts"><button class="btn sun" id="bank">Reel in</button><button class="btn" id="fresh" style="background:var(--ink)">Start again</button></div></div>
@@ -90,7 +90,7 @@ a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;paddi
 
 <style>
 #tricks{background:var(--sky)}#four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(16px,2.6vw,36px);margin-top:44px}
-#four .card{transition:transform .35s cubic-bezier(.2,1.5,.4,1)}#four>div:hover .card{transform:translateY(-14px) rotate(0)!important}#four h3{margin:22px 0 4px}
+#four .card{transition:transform .35s cubic-bezier(.2,1.5,.4,1)}@media(hover:hover){#four>div:hover .card{transform:translateY(-14px) rotate(0)!important}}#four h3{margin:22px 0 4px}
 @media(max-width:760px){#four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section id="tricks" class="band"><div class="in"><h2>Fourteen ways to ruin a friendship</h2><div id="four"></div></div></section>
@@ -108,7 +108,7 @@ a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;paddi
 #watch{background:var(--ink);color:#fff}#watch video{display:block;width:min(100%,128svh);aspect-ratio:16/9;margin-top:34px;border-radius:24px;background:var(--deep)}
 #boxes{background:var(--pink);color:#fff}#two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(24px,6vw,90px);margin-top:44px}
 #two h3{font-size:clamp(34px,4.4vw,54px);color:var(--sun);margin:30px 0 8px}#two ul{margin:0;padding-left:1.1em;font-size:20px;font-weight:600}.pic{height:clamp(270px,36vw,430px);display:grid;place-items:center;position:relative}
-.pic img{height:100%;width:auto;max-width:100%;aspect-ratio:1;border-radius:14px;box-shadow:0 14px 0 #8E0E38}.pic .card{position:absolute;width:clamp(150px,20vw,240px)}
+.pic img{height:100%;width:auto;max-width:100%;aspect-ratio:1;border-radius:14px;box-shadow:0 14px 0 #8E0E38}@media(max-width:640px){.pic:has(img){height:auto}.pic img{width:100%;height:auto}}.pic .card{position:absolute;width:clamp(150px,20vw,240px)}
 @media(max-width:640px){#two{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="watch" class="band"><div class="in"><h2>Learn it in two minutes</h2><video id="film" controls playsinline preload="none" poster="img/how-to-play.jpg" src="video/how-to-play.mp4" aria-label="How to play Lapet!, a two-minute video"></video></div></section>
@@ -124,7 +124,7 @@ summary::after{content:'+';font-size:36px;line-height:1;color:var(--pink)}[open]
 
 <style>
 #early{background:linear-gradient(#17153B,#2E2A9E);color:#fff;overflow:hidden;min-height:100svh;display:grid;align-items:center;padding-bottom:clamp(200px,28vw,320px)}#early .in{position:relative;width:100%;text-align:center}#early h2{font-size:clamp(46px,8.6vw,112px)}
-#early .lead{margin:20px auto 28px}#early .btn{font-size:23px;min-height:64px;padding-inline:34px}
+#early .lead{margin:20px auto 28px}#early .btn{font-size:23px;min-height:64px;padding-inline:34px}@media(max-width:640px){#early .btn{font-size:19px;padding-inline:18px}.tuk{opacity:.3}}.tuk.mid{opacity:.3}
 .tuk{border-bottom:5px solid var(--pink);position:absolute;bottom:-80px;width:var(--s);aspect-ratio:3/4;border-radius:30% 30% 22% 22%;background:linear-gradient(#FFC23C,#FFE3A0);animation:rise var(--d) linear infinite;animation-delay:var(--l)}
 @keyframes rise{from{transform:translate(0,0)}50%{transform:translate(26px,-60vh)}to{transform:translate(-14px,-125vh)}}
 #early>svg{position:absolute;left:0;bottom:0;width:100%;height:clamp(110px,17vw,210px)}
@@ -145,7 +145,7 @@ const NAME={moon:'Moon',stripe:'Stripe',eye:'Eye',check:'Check'};
 /* Kites over the rooftops. x and y are fractions of the sky; a is where the string is tied. */
 const kiteArt=s=>{const q=SUITS[s];return `<path d="M0,56 L15,82 L-15,82 Z" fill="${q.tail||q.c2}"/><path d="M0,-66 L66,0 L0,66 L-66,0 Z" fill="${q.c1}"/><path d="${q.d2}" fill="${q.c2}"/><path d="${q.d3}" fill="${q.c3}"/><path d="M0,-66 L0,66 M-66,0 Q0,-62 66,0" fill="none" stroke="${q.stick}" stroke-width="2.5"/>`};
 const WIDE=[['check',.60,.27,1.5,.52],['moon',.84,.21,1.15,.72],['stripe',.79,.55,1.75,.9],['eye',.36,.2,1.05,.28],['moon',.13,.27,.8,.05]];
-const TALL=[['check',.7,.36,.95,.6],['moon',.22,.2,.8,.15],['stripe',.86,.18,.7,.9],['eye',.42,.38,.72,.4],['stripe',.5,.17,.55,.45]];
+const TALL=[['check',.7,.36,.95,.6],['moon',.22,.2,.8,.15],['stripe',.86,.18,.7,.9],['eye',.27,.41,.72,.36],['stripe',.5,.17,.55,.45]];
 const air=$('air'),top_=$('top'),shout=$('shout');let W=0,H=0,wind=0,aim=0,seen=true;
 const kites=WIDE.map((_,i)=>{air.insertAdjacentHTML('beforeend','<g><path fill="none" stroke="#17153B" stroke-width="2.2"/><g class="k"></g></g>');const g=air.lastElementChild,k={i,line:g.firstElementChild,body:g.lastElementChild,cut:0,up:1,ph:i*1.9};k.body.addEventListener('pointerdown',()=>snap(k));return k});
 function size(){W=top_.clientWidth;H=top_.clientHeight;air.setAttribute('viewBox',`0 0 ${W} ${H}`);const L=W/H>1.05?WIDE:TALL;kites.forEach((k,i)=>{const[s,x,y,z,a]=L[i];Object.assign(k,{x,y,z:z*cl(H/800,.8,1.15),a});k.body.innerHTML=kiteArt(s)});if(calm)draw(0)}
@@ -155,7 +155,7 @@ function draw(t,dt=0){wind+=(aim-wind)*.04;for(const k of kites){const ax=k.a*W,
     const f=cl(1-c*.9);k.line.setAttribute('d',`M${ax},${ay} Q${ax+(k.fx-ax)*.4+40*c},${ay-(ay-k.fy)*.5*f} ${ax+(k.fx-ax)*f},${ay-(ay-k.fy)*f}`);k.line.style.opacity=f>0?1:0;if(y>H+120){k.cut=0;k.up=0;k.line.style.opacity=1}continue}
   if(k.up<1)k.up=cl(k.up+dt/2.2);const u=ease(k.up),b=t+k.ph,x=ax+(k.x*W-ax)*u+Math.sin(b*.7)*22+wind*46*k.z,y=ay+(k.y*H-ay)*u+Math.sin(b*1.1)*13,r=Math.sin(b*.9)*9+wind*20;k.px=x;k.py=y;
   const q=r*Math.PI/180,tx=x-Math.sin(q)*70*k.z,ty=y+Math.cos(q)*70*k.z;k.body.setAttribute('transform',`translate(${x},${y}) rotate(${r}) scale(${k.z})`);k.line.setAttribute('d',`M${ax},${ay} Q${(ax+tx)/2-20+wind*30},${ty+(ay-ty)*.72} ${tx},${ty}`)}}
-top_.addEventListener('pointermove',e=>{aim=e.clientX/W*2-1});new ResizeObserver(size).observe(top_);size();draw(0);
+top_.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')aim=e.clientX/W*2-1});new ResizeObserver(size).observe(top_);size();draw(0);
 $('snip').onclick=()=>{const up=kites.filter(k=>!k.cut&&k.up>=1);if(up.length)snap(up[rnd(up.length)])};
 if(!calm)setTimeout(()=>scrollY<200&&!kites.some(k=>k.cut)&&snap(kites[0]),1800);
 
@@ -173,7 +173,7 @@ const play={
  reel(p){bars.forEach((b,i)=>{const t=ease(cl((p-i*.13)/.16));b.querySelector('i').style.transform=`scaleY(${.02+.98*t})`;b.firstElementChild.style.transform=`translateY(${(1-t)*b.querySelector('i').offsetHeight}px) rotate(${(1-t)*-160}deg)`;b.style.opacity=.35+.65*t})}
 };
 const steps=['climb','cut','reel'].map(i=>$(i));
-function scenes(){for(const s of steps){const r=s.getBoundingClientRect(),span=r.height-innerHeight;if(calm||span<60)play[s.id](s.id==='cut'?.54:1);else if(r.top<innerHeight&&r.bottom>0)play[s.id](cl((-r.top+innerHeight*.35)/(span+innerHeight*.2)))}}
+function scenes(){for(const s of steps){const r=s.getBoundingClientRect(),span=r.height-innerHeight;if(calm||span<60)play[s.id](s.id==='cut'?.54:1);else if(r.top<innerHeight&&r.bottom>0)play[s.id](cl((-r.top+innerHeight*(s.id==='climb'?.55:.35))/(span+innerHeight*.2)))}}
 steps.forEach(s=>play[s.id](s.id==='cut'?.54:1));addEventListener('scroll',scenes,{passive:true});new ResizeObserver(scenes).observe(document.body);scenes();
 
 let last=0;new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(top_);
@@ -185,7 +185,8 @@ const full=()=>{const d=[];for(const s in SUITS)for(let n=1;n<=10;n++)d.push({s,
 const pull=ok=>{if(deck.length<12){const held=[...hand,...his,...line].map(c=>c.s+c.n);deck=full().filter(c=>c.m||!held.includes(c.s+c.n))}const i=deck.findIndex(ok);return deck.splice(i,1)[0]};
 const deal=()=>{while(hand.length<5)hand.push(pull(c=>!c.m));while(his.length<2)his.push(pull(()=>true));hand.sort((a,b)=>a.n-b.n)};
 const tell=t=>{$('msg').textContent=t};
-function show(){$('me').textContent=me;$('him').textContent=left;const t=line.length?line[line.length-1].n:0;$('line').className='';$('line').innerHTML=line.map(c=>card('num',c.s,c.n)).join('');
+let shown=0;
+function show(){$('me').textContent=me;$('him').textContent=left;const t=line.length?line[line.length-1].n:0;$('line').className=line.length>shown?'add':'';shown=line.length;$('line').innerHTML=line.map(c=>card('num',c.s,c.n)).join('');
  $('hand').innerHTML='';hand.forEach(c=>{const b=el(`<button aria-label="${NAME[c.s]} ${c.n}">${card('num',c.s,c.n)}</button>`);b.disabled=busy||over||c.n<=t;b.onclick=()=>climb(c);$('hand').append(b)});
  const n=line.length;$('bank').disabled=busy||over||!n;$('bank').textContent=n?`Reel in for ${PTS[n]}`:'Reel in'}
 const win=t=>{over=true;show();tell(t)},lose=()=>win(`Out of lines on ${me} points. Kaka will talk about this until next January.`);
@@ -203,7 +204,7 @@ $('purse').innerHTML=[[1,28],[3,30],[6,33],[10,36],[18,40]].map(([v,d])=>`<butto
 for(const b of $('purse').children)b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
 $('deck').innerHTML=[[-14,-24],[-3,0],[9,24]].map(([r,x],i)=>`<div class="card" style="transform:translateX(${x*2}%) rotate(${r}deg)">${i<2?face('back'):face('num','stripe',9)}</div>`).join('');
 $('qs').innerHTML=[['Do my cards have to be the same suit?','No. Any suit is fine, as long as each card is higher than the last. You can skip numbers.'],['I have a higher card. Why can’t I cut with it?','It also has to match the suit of the last card in your rival’s line. If their line ends on Eye 6, a Stripe 8 can’t cut it. An Eye 7 can.'],['Can a 10 be cut?','Not by a number card, because nothing is higher. A Manjha can still cut it, and it can fall in a Pech.'],['How many points is a cut worth?','One for each kite that falls. A line of 5 is worth 18 if you reel it in, but only 5 to whoever cuts it.'],['Who can I attack?','With 2 or 3 players, anyone with kites up. With 4 or 5, only the people sitting next to you.'],['Can we play without the coins?','Yes. The 54 cards are all you need. Keep score on paper or a phone.'],['What if I lose a card?','Write its name and number on a Jugaad, the spare card. There are 2 in every box.'],['Is there a faster way to win?','Yes. Reel in a line of 6 kites and you win on the spot, whatever the score.']].map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
-$('lamps').innerHTML=[[6,34,19,-3],[17,22,26,-15],[29,44,17,-9],[41,20,30,-22],[54,30,21,-13],[66,48,18,-5],[77,24,27,-19],[88,38,20,-11],[95,22,25,-2]].map(([x,s,d,l])=>`<span class="tuk" style="left:${x}%;--s:${s}px;--d:${d}s;--l:${l}s"></span>`).join('');
+$('lamps').innerHTML=[[6,34,19,-3],[17,22,26,-15],[29,44,17,-9],[41,20,30,-22],[54,30,21,-13],[66,48,18,-5],[77,24,27,-19],[88,38,20,-11],[95,22,25,-2]].map(([x,s,d,l])=>`<span class="tuk${x>15&&x<85?' mid':''}" style="left:${x}%;--s:${s}px;--d:${d}s;--l:${l}s"></span>`).join('');
 }
 </script>
 <script>
