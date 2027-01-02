@@ -52,6 +52,19 @@ under `fireflame` > `subscribers`.
 `worker/index.ts` checks the email, then `worker/mailing-list.ts` saves it at Cloudflare at once and copies it
 to MongoDB a few seconds later. If MongoDB can't be reached, it keeps the email and tries again every five minutes.
 
+## How orders work
+
+The order page is at `/order/`. Nothing links to it yet. It needs two secrets in Cloudflare, `RAZORPAY_KEY_ID` and
+`RAZORPAY_KEY_SECRET`. Without them it says orders aren't open. With test keys it shows a test notice and takes no money.
+Prices, delivery and the on/off switch are in `src/shop.ts`.
+
+`worker/orders.ts` writes each order down at Cloudflare, opens it with Razorpay, and checks Razorpay's signature
+when the person pays. If they close the page too early, it asks Razorpay again for up to five days. Paid orders are
+copied to MongoDB under `fireflame` > `orders`. Test orders there have `test: true`.
+
+**Before real orders:** set the price in `src/shop.ts`, fill in `src/business.ts`, connect MongoDB, set up order
+confirmation emails (the Terms promise one), put Razorpay's live keys in Cloudflare, then set `open: true`.
+
 ## Use the list
 
 MongoDB keeps the emails but does not send any. When you are ready to write to people, run

@@ -23,5 +23,5 @@ const policyPages: Plugin = {
 export default defineConfig({
   base: './',
   plugins: [react(), policyPages],
-  build: { rollupOptions: { input: ['index.html', ...slugs.map((s) => `${s}/index.html`)] } },
+  build: { rollupOptions: { input: ['index.html', 'order/index.html', ...slugs.map((s) => `${s}/index.html`)] } },
 })

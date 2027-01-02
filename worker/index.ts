@@ -1,12 +1,18 @@
 import type { MailingList } from './mailing-list'
+import { canOrder, finishOrder, isTest, read, startOrder, type Orders } from './orders'
 import { page } from './page'
 export { MailingList } from './mailing-list'
+export { Orders } from './orders'
 
 export interface Env {
   MAILING_LIST: DurableObjectNamespace<MailingList>
+  ORDERS: DurableObjectNamespace<Orders>
   TRIES: RateLimit
   MONGODB_URI?: string
   MONGODB_DB?: string
+  RAZORPAY_KEY_ID?: string
+  RAZORPAY_KEY_SECRET?: string
+  RAZORPAY_API?: string // only for trying things out on your own computer
 }
 
 const EMAIL = /^[\p{L}\p{N}_][^\s@,;"<>]*@[^\s@,;"<>]+\.[^\s@,;"<>.]{2,}$/u
@@ -34,6 +40,23 @@ async function subscribe(req: Request, env: Env) {
   return reply(200, 'joined')
 }
 
+async function order(req: Request, env: Env, url: URL) {
+  if (!canOrder(env)) return reply(req.method === 'GET' ? 200 : 503, 'closed')
+  if (url.pathname === '/api/order' && req.method === 'GET') return reply(200, isTest(env) ? 'test' : 'open')
+  if (req.method !== 'POST') return reply(405, 'post-only')
+
+  let form: FormData
+  try { form = await req.formData() } catch { return reply(400, 'invalid') }
+
+  if (url.pathname === '/api/order/paid') {
+    const text = (k: string) => String(form.get(k) ?? '')
+    return (await finishOrder(env, text('order'), text('payment'), text('signature'))) ? reply(200, 'paid') : reply(400, 'invalid')
+  }
+  const details = read(form)
+  if (typeof details === 'string') return Response.json({ result: 'invalid', field: details }, { status: 400 })
+  return Response.json({ result: 'made', ...(await startOrder(env, details)) }, { headers: { 'Cache-Control': 'no-store' } })
+}
+
 async function unsubscribe(req: Request, env: Env, url: URL) {
   const token = url.searchParams.get('token') ?? ''
   if (!/^[0-9a-f-]{36}$/.test(token)) return page(400, 'This link doesn’t work', `<p>Please use the full link from your email.</p>${home}`)
@@ -48,14 +71,16 @@ async function unsubscribe(req: Request, env: Env, url: URL) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url)
-    const isForm = url.pathname === '/api/subscribe'
+    const isOrder = url.pathname === '/api/order' || url.pathname === '/api/order/paid'
+    const isForm = isOrder || url.pathname === '/api/subscribe'
     if (!isForm && url.pathname !== '/api/unsubscribe') return page(404, 'This page doesn’t exist', home)
     try {
-      if (req.method === 'POST') {
+      // A finished payment is never turned away for trying too often.
+      if (req.method === 'POST' && url.pathname !== '/api/order/paid') {
         const { success } = await env.TRIES.limit({ key: req.headers.get('CF-Connecting-IP') ?? 'unknown' })
         if (!success) return isForm ? reply(429, 'wait') : page(429, 'Please wait a minute', '<p>Then press the button again.</p>')
       }
-      return await (isForm ? subscribe(req, env) : unsubscribe(req, env, url))
+      return await (isOrder ? order(req, env, url) : isForm ? subscribe(req, env) : unsubscribe(req, env, url))
     } catch (err) {
       console.error(url.pathname, 'failed:', (err as Error).name) // never log emails or the database address
       return isForm ? reply(500, 'failed') : page(500, 'That didn’t go through', '<p>Nothing was changed. Please try again in a minute.</p>')
