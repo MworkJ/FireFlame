@@ -15,5 +15,5 @@ export const business = {
   returnDays: 7, // days after delivery to report a problem or return an unopened game
   refundDays: '5 to 7 working days',
   court: 'Surat, Gujarat',
-  updated: '1 January 2027',
+  updated: '2 January 2027',
 }
